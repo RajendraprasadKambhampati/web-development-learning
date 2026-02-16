@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>168-Day Web Development Learning Journey</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="theme-toggle" id="themeToggle">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h1>WEB DEVELOPMENT MASTERY</h1>
+            <span class="nav-subtitle">168-Day Journey to Full-Stack</span>
+        </div>
+        <div class="nav-links">
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a>
+            <a href="#daily-plan" class="nav-link" data-section="daily-plan">Daily Plan</a>
+            <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+            <a href="#resources" class="nav-link" data-section="resources">Resources</a>
+            <a href="#notes" class="nav-link" data-section="notes">Notes</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="section active">
+            <div class="section-header">
+                <h2>Your Progress Dashboard</h2>
+                <p class="section-subtitle">Track your journey from beginner to full-stack developer</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-content">
+                        <h3 id="daysCompleted">0</h3>
+                        <p>Days Completed</p>
+                        <div class="stat-progress">
+                            <div class="stat-progress-bar" id="daysProgress"></div>
+                        </div>
+                        <span class="stat-label">of 168 days</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🚀</div>
+                    <div class="stat-content">
+                        <h3 id="projectsCompleted">0</h3>
+                        <p>Projects Built</p>
+                        <div class="stat-label">Hands-on experience</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-content">
+                        <h3 id="hoursStudied">0</h3>
+                        <p>Hours Studied</p>
+                        <div class="stat-label">Total learning time</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-content">
+                        <h3 id="currentStreak">0</h3>
+                        <p>Day Streak</p>
+                        <div class="stat-label">Keep it going!</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💻</div>
+                    <div class="stat-content">
+                        <h3 id="technologiesLearned">0</h3>
+                        <p>Technologies</p>
+                        <div class="stat-label">HTML, CSS, JS, React, Node.js...</div>
+                    </div>
+                </div>
+
+                <div class="stat-card phase-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <h3 id="currentPhase">Foundation</h3>
+                        <p>Current Phase</p>
+                        <div class="stat-label" id="phaseProgress">Phase 1 of 4</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-sections">
+                <div class="dashboard-card">
+                    <h3>Phase Progress</h3>
+                    <div class="phase-progress-list">
+                        <div class="phase-item">
+                            <div class="phase-header">
+                                <span class="phase-name">Phase 1: HTML & CSS</span>
+                                <span class="phase-days" id="phase1Progress">0/28</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="phase1Bar"></div>
+                            </div>
+                        </div>
+                        <div class="phase-item">
+                            <div class="phase-header">
+                                <span class="phase-name">Phase 2: JavaScript</span>
+                                <span class="phase-days" id="phase2Progress">0/42</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="phase2Bar"></div>
+                            </div>
+                        </div>
+                        <div class="phase-item">
+                            <div class="phase-header">
+                                <span class="phase-name">Phase 3: React</span>
+                                <span class="phase-days" id="phase3Progress">0/42</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="phase3Bar"></div>
+                            </div>
+                        </div>
+                        <div class="phase-item">
+                            <div class="phase-header">
+                                <span class="phase-name">Phase 4: Full-Stack</span>
+                                <span class="phase-days" id="phase4Progress">0/56</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="phase4Bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Recent Activity</h3>
+                    <div id="recentActivity" class="activity-list">
+                        <p class="empty-state">Start your journey to see recent activity!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="exportData()">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Export Progress
+                </button>
+                <button class="btn btn-secondary" onclick="importData()">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                    </svg>
+                    Import Progress
+                </button>
+                <input type="file" id="importFile" style="display: none;" accept=".json">
+            </div>
+        </section>
+
+        <!-- DAILY PLAN SECTION -->
+        <section id="daily-plan" class="section">
+            <div class="section-header">
+                <h2>168-Day Learning Plan</h2>
+                <p class="section-subtitle">Your roadmap from beginner to full-stack developer</p>
+            </div>
+
+            <div class="filter-controls">
+                <select id="phaseFilter" class="filter-select">
+                    <option value="all">All Phases</option>
+                    <option value="1">Phase 1: HTML & CSS</option>
+                    <option value="2">Phase 2: JavaScript</option>
+                    <option value="3">Phase 3: React</option>
+                    <option value="4">Phase 4: Full-Stack</option>
+                </select>
+                <select id="statusFilter" class="filter-select">
+                    <option value="all">All Status</option>
+                    <option value="completed">Completed</option>
+                    <option value="not-started">Not Started</option>
+                </select>
+                <input type="search" id="daySearch" class="search-input" placeholder="Search days...">
+            </div>
+
+            <div id="daysContainer" class="days-container">
+                <!-- Days will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="section">
+            <div class="section-header">
+                <h2>Project Portfolio</h2>
+                <p class="section-subtitle">Build and showcase your work</p>
+            </div>
+
+            <button class="btn btn-primary" onclick="showAddProjectModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                Add Project
+            </button>
+
+            <div id="projectsContainer" class="projects-grid">
+                <!-- Projects will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- RESOURCES SECTION -->
+        <section id="resources" class="section">
+            <div class="section-header">
+                <h2>Learning Resources</h2>
+                <p class="section-subtitle">Curated resources for web development</p>
+            </div>
+
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">📚</div>
+                    <h3>Documentation</h3>
+                    <ul class="resource-list">
+                        <li><a href="https://developer.mozilla.org/en-US/" target="_blank">MDN Web Docs</a></li>
+                        <li><a href="https://www.w3schools.com/" target="_blank">W3Schools</a></li>
+                        <li><a href="https://javascript.info/" target="_blank">JavaScript.info</a></li>
+                        <li><a href="https://react.dev/" target="_blank">React Documentation</a></li>
+                        <li><a href="https://nodejs.org/docs/" target="_blank">Node.js Docs</a></li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">🎥</div>
+                    <h3>Video Tutorials</h3>
+                    <ul class="resource-list">
+                        <li><a href="https://www.youtube.com/@freecodecamp" target="_blank">FreeCodeCamp</a></li>
+                        <li><a href="https://www.youtube.com/@TraversyMedia" target="_blank">Traversy Media</a></li>
+                        <li><a href="https://www.youtube.com/@NetNinja" target="_blank">The Net Ninja</a></li>
+                        <li><a href="https://www.youtube.com/@WebDevSimplified" target="_blank">Web Dev Simplified</a></li>
+                        <li><a href="https://www.youtube.com/@KevinPowell" target="_blank">Kevin Powell (CSS)</a></li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">💻</div>
+                    <h3>Practice Platforms</h3>
+                    <ul class="resource-list">
+                        <li><a href="https://www.freecodecamp.org/" target="_blank">FreeCodeCamp</a></li>
+                        <li><a href="https://www.codecademy.com/" target="_blank">Codecademy</a></li>
+                        <li><a href="https://frontendmentor.io/" target="_blank">Frontend Mentor</a></li>
+                        <li><a href="https://www.codewars.com/" target="_blank">Codewars</a></li>
+                        <li><a href="https://exercism.org/" target="_blank">Exercism</a></li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">🛠️</div>
+                    <h3>Tools & Extensions</h3>
+                    <ul class="resource-list">
+                        <li><a href="https://code.visualstudio.com/" target="_blank">VS Code</a></li>
+                        <li><a href="https://github.com/" target="_blank">GitHub</a></li>
+                        <li><a href="https://www.figma.com/" target="_blank">Figma (Design)</a></li>
+                        <li><a href="https://fonts.google.com/" target="_blank">Google Fonts</a></li>
+                        <li><a href="https://developer.chrome.com/docs/devtools/" target="_blank">Chrome DevTools</a></li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">🎨</div>
+                    <h3>Design Resources</h3>
+                    <ul class="resource-list">
+                        <li><a href="https://coolors.co/" target="_blank">Coolors (Color Palettes)</a></li>
+                        <li><a href="https://unsplash.com/" target="_blank">Unsplash (Images)</a></li>
+                        <li><a href="https://fontawesome.com/" target="_blank">Font Awesome (Icons)</a></li>
+                        <li><a href="https://www.remove.bg/" target="_blank">Remove.bg</a></li>
+                        <li><a href="https://cssgradient.io/" target="_blank">CSS Gradient</a></li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">🚀</div>
+                    <h3>Deployment</h3>
+                    <ul class="resource-list">
+                        <li><a href="https://vercel.com/" target="_blank">Vercel</a></li>
+                        <li><a href="https://www.netlify.com/" target="_blank">Netlify</a></li>
+                        <li><a href="https://pages.github.com/" target="_blank">GitHub Pages</a></li>
+                        <li><a href="https://www.heroku.com/" target="_blank">Heroku</a></li>
+                        <li><a href="https://firebase.google.com/" target="_blank">Firebase</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOTES SECTION -->
+        <section id="notes" class="section">
+            <div class="section-header">
+                <h2>Study Notes</h2>
+                <p class="section-subtitle">Document your learning</p>
+            </div>
+
+            <button class="btn btn-primary" onclick="showAddNoteModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                Add Note
+            </button>
+
+            <div class="filter-controls">
+                <select id="noteTopicFilter" class="filter-select">
+                    <option value="all">All Topics</option>
+                    <option value="HTML">HTML</option>
+                    <option value="CSS">CSS</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="React">React</option>
+                    <option value="Node.js">Node.js</option>
+                    <option value="Database">Database</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="search" id="noteSearch" class="search-input" placeholder="Search notes...">
+            </div>
+
+            <div id="notesContainer" class="notes-container">
+                <!-- Notes will be populated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- MODALS -->
+    <!-- Day Details Modal -->
+    <div id="dayModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeDayModal()">&times;</span>
+            <h2 id="modalDayTitle">Day 1</h2>
+            <div id="modalDayContent"></div>
+        </div>
+    </div>
+
+    <!-- Add Project Modal -->
+    <div id="addProjectModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeAddProjectModal()">&times;</span>
+            <h2>Add Project</h2>
+            <form id="addProjectForm" onsubmit="addProject(event)">
+                <div class="form-group">
+                    <label>Project Name</label>
+                    <input type="text" id="projectName" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="projectDescription" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Technologies Used</label>
+                    <input type="text" id="projectTech" placeholder="e.g., HTML, CSS, JavaScript">
+                </div>
+                <div class="form-group">
+                    <label>GitHub Link</label>
+                    <input type="url" id="projectGithub" placeholder="https://github.com/...">
+                </div>
+                <div class="form-group">
+                    <label>Live Demo Link</label>
+                    <input type="url" id="projectDemo" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="projectStatus">
+                        <option value="Planning">Planning</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Project</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Note Modal -->
+    <div id="addNoteModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeAddNoteModal()">&times;</span>
+            <h2>Add Note</h2>
+            <form id="addNoteForm" onsubmit="addNote(event)">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="noteTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Topic</label>
+                    <select id="noteTopic" required>
+                        <option value="HTML">HTML</option>
+                        <option value="CSS">CSS</option>
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="React">React</option>
+                        <option value="Node.js">Node.js</option>
+                        <option value="Database">Database</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Content</label>
+                    <textarea id="noteContent" rows="8" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Note</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
